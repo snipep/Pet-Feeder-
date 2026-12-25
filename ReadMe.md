@@ -1,4 +1,6 @@
-## 🐾 ESP32-Powered Smart Pet Feeder
+# 🐾 ESP32-Powered Smart Pet Feeder
+
+[![CI](https://github.com/snipep/Pet-Feeder-/actions/workflows/ci.yml/badge.svg)](https://github.com/snipep/Pet-Feeder-/actions/workflows/ci.yml)
 
 An automated, time-zone-aware pet food dispenser built on the **ESP32** development platform using the **PlatformIO** ecosystem.
 
@@ -30,17 +32,16 @@ This project uses the **PlatformIO** extension for VS Code.
 1.  **Install PlatformIO:** Ensure you have PlatformIO installed in your development environment.
 2.  **Clone Repository:** Download or clone the project files.
 3.  **Install Dependencies:** The necessary libraries are specified in `platformio.ini` and will be installed automatically by PlatformIO:
-    * `ESP32Servo @ 1.1.2`
-    * `WiFi @ ^2.0.0`
+    * `madhephaestus/ESP32Servo @ 3.0.9`
 
 #### Configuration
 
-Before uploading, you must update the following settings in `src/main.cpp`:
+Copy `include/secrets.example.h` to `include/secrets.h` and enter your Wi-Fi name and password. Git ignores `secrets.h`, so they stay on your computer.
+
+Set your time zone in `src/main.cpp`:
 
 | Constant | File | Description | Default Value |
 | :--- | :--- | :--- | :--- |
-| `WIFI_SSID` | `src/main.cpp` | Your Wi-Fi network name. | `"OnePlusV"` |
-| `WIFI_PASS` | `src/main.cpp` | Your Wi-Fi password. | `"1234567890"` |
 | `TIMEZONE` | `src/main.cpp` | POSIX timezone string for NTP sync. | `"CST6CDT,M3.2.0/2,M11.1.0/2"` |
 
 ### 📊 Core Feeding Configuration

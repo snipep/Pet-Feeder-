@@ -6,8 +6,8 @@
 #include "RTCClock.h"
 #include "FeederScheduler.h"
 
-#define WIFI_SSID "OnePlusV"
-#define WIFI_PASS "1234567890"
+#include "secrets.h" // copy include/secrets.example.h to include/secrets.h
+
 #define SERVO_PIN 12
 const char* TIMEZONE = "CST6CDT,M3.2.0/2,M11.1.0/2";
 
@@ -36,11 +36,11 @@ void connectWiFi() {
   }
 
   if (WiFi.status() == WL_CONNECTED) {
-    Serial.println("\nFATAL: WiFi connected Successfully");
+    Serial.println("\nWiFi connected successfully");
     Serial.print("IP Address: ");
     Serial.println(WiFi.localIP());
   }else {
-    Serial.println("\nClocl will be uninitialized. Feeding schedule will not function.");
+    Serial.println("\nClock will be uninitialized. Feeding schedule will not function.");
   }
 }
 
